@@ -51,4 +51,18 @@ pipeline {
                 sh '''
                     mkdir -p despliegue
                     cp app.py requirements.txt despliegue/
-                    python3 -c "import urllib.request; print(
+                    python3 -c "import urllib.request; print(urllib.request.urlopen('http://host.docker.internal:5000/hello?name=TEST').read().decode())"
+                '''
+            }
+        }
+    }
+
+    post {
+        always {
+            archiveArtifacts artifacts: 'zap_report.html, dependency-check-report.*', allowEmptyArchive: true
+        }
+        success {
+            echo 'PIPELINE DEVSECOPS COMPLETADO CORRECTAMENTE'
+        }
+    }
+}
