@@ -32,7 +32,7 @@ pipeline {
             steps {
                 echo 'ETAPA 4: SECURITY TEST - OWASP Dependency-Check y OWASP ZAP'
                 catchError(buildResult: 'SUCCESS', stageResult: 'UNSTABLE') {
-                    dependencyCheck additionalArguments: '--scan ./ --enableExperimental --nvdApiKey B219965C-1BF0-F111-837A-0EBF96DE670D --format HTML --format XML', odcInstallation: 'DP-Check'
+                    dependencyCheck additionalArguments: '--scan ./ --enableExperimental --nvdApiKey 3E945396-15A6-4EBC-857A-CBED0536235F --format HTML --format XML', odcInstallation: 'DP-Check'
                 }
                 sh '''
                     python3 -c "import urllib.request; print(urllib.request.urlopen('http://host.docker.internal:8090/JSON/spider/action/scan/?url=http://host.docker.internal:5000/hello?name=TEST').read().decode())"
